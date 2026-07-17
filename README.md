@@ -75,7 +75,7 @@ Template de **link-in-bio + CV interactivo** — **HTML estático, sin build, si
 | `_headers` | Headers de seguridad aplicados por Cloudflare (ver abajo). |
 | `robots.txt` | Rastreo: `Allow: /`, `Disallow: /cv/` y puntero al `sitemap.xml`. |
 | `sitemap.xml` | Mapa del sitio (landing + CV). |
-| `functions/_middleware.js` | Middleware de edge: devuelve `404` para lo no-público (`README.md`, `.gitignore`, `/test/`, `/.claude/`, `/tools/`). |
+| `functions/_middleware.js` | Middleware de edge: devuelve `404` para lo no-público (`README.md`, `CLAUDE.md`, `.gitignore`, `/test/`, `/.claude/`, `/tools/`). |
 | `test/checks.mjs` | Smoke tests sin dependencias (Node). Corren al iniciar sesión vía hook de `.claude/`. |
 
 **Seguridad (vía `_headers`):** `X-Frame-Options: SAMEORIGIN` (anti-clickjacking) · `X-Content-Type-Options: nosniff` · `Referrer-Policy: no-referrer` · `Permissions-Policy` (bloquea cámara/micrófono/geolocalización).
@@ -297,7 +297,7 @@ Indexable. Tres lugares deben quedar consistentes (el smoke test los verifica): 
 
 - `robots.txt` / `sitemap.xml`: SEO (ver [🔎 SEO e indexación](#9--seo-e-indexación)). `Allow: /` habilita indexación; `Disallow: /cv/` mantiene los PDFs fuera de resultados.
 - `_headers`: seguridad — no cambiar sin requisito específico.
-- `functions/_middleware.js`: 404 para `README.md`, `.gitignore`, `/test/`, `/.claude/`, `/tools/`. Si agregás tooling, sumalo a `BLOCKED` (y su check en `test/checks.mjs`). **Excepciones** (no se bloquean): `config.js`, `robots.txt`, `sitemap.xml`.
+- `functions/_middleware.js`: 404 para `README.md`, `CLAUDE.md`, `.gitignore`, `/test/`, `/.claude/`, `/tools/`. Si agregás tooling, sumalo a `BLOCKED` (y su check en `test/checks.mjs`). **Excepciones** (no se bloquean): `config.js`, `robots.txt`, `sitemap.xml`.
 
 ### ✍️ Commits
 
@@ -398,7 +398,7 @@ Link-in-bio + interactive CV template — **static HTML, no build, no backend**,
 | `_headers` | Security headers applied by Cloudflare (see below). |
 | `robots.txt` | Crawling: `Allow: /`, `Disallow: /cv/`, and the pointer to `sitemap.xml`. |
 | `sitemap.xml` | Site map (landing + CV). |
-| `functions/_middleware.js` | Edge middleware: returns `404` for non-public files (`README.md`, `.gitignore`, `/test/`, `/.claude/`, `/tools/`). |
+| `functions/_middleware.js` | Edge middleware: returns `404` for non-public files (`README.md`, `CLAUDE.md`, `.gitignore`, `/test/`, `/.claude/`, `/tools/`). |
 | `test/checks.mjs` | Dependency-free smoke tests (Node). Run on session start via the `.claude/` hook. |
 
 **Security (via `_headers`):** `X-Frame-Options: SAMEORIGIN` (anti-clickjacking) · `X-Content-Type-Options: nosniff` · `Referrer-Policy: no-referrer` · `Permissions-Policy` (blocks camera/microphone/geolocation).
@@ -620,7 +620,7 @@ Indexable. Three places must stay consistent (the smoke test checks them): `robo
 
 - `robots.txt` / `sitemap.xml`: SEO (see [🔎 SEO and indexing](#9--seo-and-indexing)). `Allow: /` enables indexing; `Disallow: /cv/` keeps the PDFs out of results.
 - `_headers`: security — don't change without a specific requirement.
-- `functions/_middleware.js`: 404 for `README.md`, `.gitignore`, `/test/`, `/.claude/`, `/tools/`. If you add tooling, add it to `BLOCKED` (and its check in `test/checks.mjs`). **Exceptions** (not blocked): `config.js`, `robots.txt`, `sitemap.xml`.
+- `functions/_middleware.js`: 404 for `README.md`, `CLAUDE.md`, `.gitignore`, `/test/`, `/.claude/`, `/tools/`. If you add tooling, add it to `BLOCKED` (and its check in `test/checks.mjs`). **Exceptions** (not blocked): `config.js`, `robots.txt`, `sitemap.xml`.
 
 ### ✍️ Commits
 

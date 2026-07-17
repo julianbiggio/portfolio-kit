@@ -4,6 +4,7 @@
 // documentación del repo: el código vive en GitHub, pero no en el sitio público.
 const BLOCKED = [
   /^\/README(\.md)?$/i,
+  /^\/CLAUDE(\.md)?$/i,   // Claude Code guidance — dev only
   /^\/\.gitignore$/i,
   /^\/test\//i,        // smoke-test suite — dev only, not for the public site
   /^\/\.claude\//i,    // Claude Code hooks/settings — dev only

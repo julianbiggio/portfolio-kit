@@ -107,6 +107,7 @@ scripts(cv, 'CV-interactivo.html');
 // ---- 10. Middleware still hides docs + dev tooling from the public site ----
 const mw = read('functions/_middleware.js');
 check('middleware blocks README', /README/.test(mw));
+check('middleware blocks CLAUDE.md', /CLAUDE/.test(mw));
 check('middleware blocks /test/', /\\\/test\\\//.test(mw));
 check('middleware blocks /.claude/', /\\\/\\.claude\\\//.test(mw));
 check('middleware blocks /tools/', /\\\/tools\\\//.test(mw));
