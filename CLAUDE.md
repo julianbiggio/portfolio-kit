@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A **link-in-bio + interactive CV** template: 100% static HTML, **no build, no backend, no `package.json`**. Files are served as-is from Cloudflare Pages' edge. There is nothing to install or compile — you edit HTML/JS/config and push.
 
-> The README's section **11 "🤖 Guía para una IA"** (Spanish) is the authoritative, detailed editing guide. This file is the quick digest; when in doubt, read README §11.
+> The README's section **11 "Guía para una IA"** (Spanish) is the authoritative, detailed editing guide. This file is the quick digest; when in doubt, read README §11.
 
 ## Commands
 
@@ -41,4 +41,4 @@ Cross-cutting behavior:
 
 ## Repo layout & docs
 
-The README is bilingual: **`# Español` first, then `# English`**, mirrored section-by-section. Above them sits a shared, centered header (banner, badges, screenshot) whose images live in `tools/readme/` with light/dark variants. Keep both language sections in sync when editing docs. Commit style: `feat:` · `fix:` · `update:` · `style:` + short description.
+The README is bilingual: **Spanish first, then English** (after the "English" banner), mirrored section-by-section; each language opens with the 5 steps. Section links rely on explicit `<a id="…">` anchors above each heading: keep them when renaming. Above them sits a shared, centered header (banner, badges, screenshot) whose images live in `tools/readme/` with light/dark variants (plus section icons, step numbers and flow diagrams). Keep both language sections in sync when editing docs. Commit style: `feat:` · `fix:` · `update:` · `style:` + short description.

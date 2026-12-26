@@ -28,8 +28,8 @@
 </p>
 
 <p align="center">
-  🌐 <strong>Idioma / Language:</strong> <a href="#español">Español</a> · <a href="#english">English</a><br>
-  🔗 <strong>Demo en vivo / Live demo:</strong> <a href="https://portfolio.biggio.com.ar">portfolio.biggio.com.ar</a>
+  <strong>Idioma / Language:</strong> <a href="#español">Español</a> · <a href="#english">English</a><br>
+  <strong>Demo en vivo / Live demo:</strong> <a href="https://portfolio.biggio.com.ar">portfolio.biggio.com.ar</a>
 </p>
 
 <p align="center">
@@ -43,51 +43,100 @@
   <sub>Landing y CV interactivo, con datos de ejemplo. / Landing and interactive CV, with sample data.</sub>
 </p>
 
----
+<a id="español"></a>
 
-# Español
+## <img src="tools/readme/icon-rocket.svg" width="26" height="26" align="absmiddle" alt=""> Conseguí tu portfolio en 5 pasos
+
+<table>
+<tr>
+<td width="70" align="center"><img src="tools/readme/step-1.svg" width="40" height="40" alt="1"></td>
+<td>
+
+**Copiá este repo a tu GitHub.** Hacé clic en **Use this template** (o forkealo) en este repositorio para crear tu propia copia en tu cuenta.
+
+</td>
+</tr>
+<tr>
+<td width="70" align="center"><img src="tools/readme/step-2.svg" width="40" height="40" alt="2"></td>
+<td>
+
+**Deployalo en Cloudflare Pages.** Creá un proyecto de Cloudflare Pages y asociá el repo que acabás de crear (Framework preset `None`, build command vacío, output `/`). En ~1 min tu sitio está en vivo en `tu-proyecto.pages.dev` con este template ya funcionando. *(Opcional: agregá tu dominio propio — ver [Deploy](#7--deploy).)*
+
+</td>
+</tr>
+<tr>
+<td width="70" align="center"><img src="tools/readme/step-3.svg" width="40" height="40" alt="3"></td>
+<td>
+
+**Conectá el repo a Claude Code.** Apuntá una sesión de [Claude Code](https://claude.com/claude-code) — o cualquier IA que pueda editar tu repo de GitHub directamente — a tu nuevo repositorio.
+
+</td>
+</tr>
+<tr>
+<td width="70" align="center"><img src="tools/readme/step-4.svg" width="40" height="40" alt="4"></td>
+<td>
+
+**Conseguí tu información.** La forma fácil: en tu perfil de LinkedIn, **Guardar como PDF** (`Más → Guardar como PDF`) y descargá ese PDF plano.
+
+</td>
+</tr>
+<tr>
+<td width="70" align="center"><img src="tools/readme/step-5.svg" width="40" height="40" alt="5"></td>
+<td>
+
+**Dejá que la IA adapte el template.** Adjuntá ese PDF y pasale a Claude Code este prompt:
+
+</td>
+</tr>
+</table>
+
+```text
+Adaptá esta plantilla de link-in-bio + CV interactivo a mí usando el PDF de LinkedIn
+adjunto.
+Actualizá `config.js` con mi identidad (nombre, iniciales, rol, ancla, mail, links).
+Reescribí el objeto `DATA` en `CV-interactivo.html` con mi resumen, experiencia, skills,
+educación, idiomas y certificaciones reales — en español e inglés.
+Actualizá el saludo y las preguntas del mini-chat.
+Mantené intactos la estructura, el diseño y los tests.
+Cuando termines, corré `node test/checks.mjs` y hacé push.
+```
+
+Después reemplazá la foto (`img/photo.jpg`) y los PDFs del CV como se explica en [Hacé tu propia versión](#5--hacé-tu-propia-versión).
+
+---
 
 Template de **link-in-bio + CV interactivo** — **HTML estático, sin build, sin backend**, servido desde el edge de **Cloudflare Pages**. Hacelo tuyo editando, sobre todo, un único archivo de configuración (`config.js`).
 
-## 🚀 Conseguí tu portfolio en 5 pasos
+<p align="center">
+  <strong>Contenidos</strong><br>
+  <a href="#1--arquitectura">Arquitectura</a> ·
+  <a href="#2--diseño">Diseño</a> ·
+  <a href="#3--estructura-del-repo">Estructura del repo</a> ·
+  <a href="#4--características">Características</a> ·
+  <a href="#5--hacé-tu-propia-versión">Hacé tu propia versión</a> ·
+  <a href="#6--configuración-configjs">Configuración (config.js)</a> ·
+  <a href="#7--deploy">Deploy</a> ·
+  <a href="#8--analytics-opcional">Analytics (opcional)</a> ·
+  <a href="#9--seo-e-indexación">SEO e indexación</a> ·
+  <a href="#10--notas">Notas</a> ·
+  <a href="#11--guía-para-una-ia">Guía para una IA</a> ·
+  <a href="#12--licencia">Licencia</a>
+</p>
 
-1. **Copiá este repo a tu GitHub.** Hacé clic en **Use this template** (o forkealo) en este repositorio para crear tu propia copia en tu cuenta.
-2. **Deployalo en Cloudflare Pages.** Creá un proyecto de Cloudflare Pages y asociá el repo que acabás de crear (Framework preset `None`, build command vacío, output `/`). En ~1 min tu sitio está en vivo en `tu-proyecto.pages.dev` con este template ya funcionando. *(Opcional: agregá tu dominio propio — ver [Deploy](#7--deploy).)*
-3. **Conectá el repo a Claude Code.** Apuntá una sesión de [Claude Code](https://claude.com/claude-code) — o cualquier IA que pueda editar tu repo de GitHub directamente — a tu nuevo repositorio.
-4. **Conseguí tu información.** La forma fácil: en tu perfil de LinkedIn, **Guardar como PDF** (`Más → Guardar como PDF`) y descargá ese PDF plano.
-5. **Dejá que la IA adapte el template.** Adjuntá ese PDF y pasale a Claude Code este prompt:
+---
 
-   > Adaptá esta plantilla de link-in-bio + CV interactivo a mí usando el PDF de LinkedIn adjunto. Actualizá `config.js` con mi identidad (nombre, iniciales, rol, ancla, mail, links). Reescribí el objeto `DATA` en `CV-interactivo.html` con mi resumen, experiencia, skills, educación, idiomas y certificaciones reales — en español e inglés. Actualizá el saludo y las preguntas del mini-chat. Mantené intactos la estructura, el diseño y los tests. Cuando termines, corré `node test/checks.mjs` y hacé push.
+<a id="1--arquitectura"></a>
 
-   Después reemplazá la foto (`img/photo.jpg`) y los PDFs del CV como se explica en [Hacé tu propia versión](#5--hacé-tu-propia-versión).
-
-**Contenidos**
-
-1. [🧱 Arquitectura](#1--arquitectura)
-2. [🎨 Diseño](#2--diseño)
-3. [📁 Estructura del repo](#3--estructura-del-repo)
-4. [✨ Características](#4--características)
-5. [🧬 Hacé tu propia versión](#5--hacé-tu-propia-versión)
-6. [🔧 Configuración (config.js)](#6--configuración-configjs)
-7. [🚀 Deploy](#7--deploy)
-8. [📊 Analytics (opcional)](#8--analytics-opcional)
-9. [🔎 SEO e indexación](#9--seo-e-indexación)
-10. [📌 Notas](#10--notas)
-11. [🤖 Guía para una IA](#11--guía-para-una-ia)
-12. [📄 Licencia](#12--licencia)
-
-## 1. 🧱 Arquitectura
+## <img src="tools/readme/icon-architecture.svg" width="26" height="26" align="absmiddle" alt=""> 1. Arquitectura
 
 **100% estático**: sin servidor de aplicación, base de datos ni build. Son archivos `.html` / `.pdf` que Cloudflare sirve desde su CDN global (edge), con latencia mínima y nada que mantener "prendido".
 
-```
-   Vos editás                GitHub                    Cloudflare Pages              Visitante
-  ┌──────────┐   git push   ┌──────────┐  webhook    ┌────────────────────┐  HTTPS  ┌──────────┐
-  │  código  │ ───────────► │   main   │ ──────────► │  build (ninguno) +  │ ──────► │ navegador│
-  │  (local) │              │  (repo)  │             │  deploy al edge/CDN │         │          │
-  └──────────┘              └──────────┘             └────────────────────┘         └──────────┘
-                                                          tu-dominio.com
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="tools/readme/flow-es-dark.svg">
+    <img src="tools/readme/flow-es-light.svg" alt="Vos editás → git push → GitHub (main) → webhook → Cloudflare Pages (sin build) → HTTPS → visitante" width="100%">
+  </picture>
+</p>
 
 **Flujo de deploy:** `git push` a `main` → un webhook de Cloudflare Pages dispara el deploy (CI/CD nativo, **sin GitHub Actions**) → como no hay build (`Build command` vacío, output `/`), publica los archivos tal cual → en **~1 min** está vivo. Cada commit a `main` = un deploy.
 
@@ -119,11 +168,13 @@ Template de **link-in-bio + CV interactivo** — **HTML estático, sin build, si
 
 **Seguridad (vía `_headers`):** `X-Frame-Options: SAMEORIGIN` (anti-clickjacking) · `X-Content-Type-Options: nosniff` · `Referrer-Policy: no-referrer` · `Permissions-Policy` (bloquea cámara/micrófono/geolocalización).
 
-> El sitio es **público e indexable** (ver [🔎 SEO e indexación](#9--seo-e-indexación)). Ser indexable no cambia la postura de seguridad: el contenido siempre fue público; ahora además aparece en buscadores.
+> El sitio es **público e indexable** (ver [SEO e indexación](#9--seo-e-indexación)). Ser indexable no cambia la postura de seguridad: el contenido siempre fue público; ahora además aparece en buscadores.
 
 ---
 
-## 2. 🎨 Diseño
+<a id="2--diseño"></a>
+
+## <img src="tools/readme/icon-design.svg" width="26" height="26" align="absmiddle" alt=""> 2. Diseño
 
 Diseño propio, sin framework de CSS — todo el sistema visual está inline en cada HTML.
 
@@ -137,7 +188,9 @@ Diseño propio, sin framework de CSS — todo el sistema visual está inline en 
 
 ---
 
-## 3. 📁 Estructura del repo
+<a id="3--estructura-del-repo"></a>
+
+## <img src="tools/readme/icon-structure.svg" width="26" height="26" align="absmiddle" alt=""> 3. Estructura del repo
 
 Archivos **agrupados por tipo** (`img/`, `icons/`, `cv/`, `lib/`). En la raíz, solo lo que **debe** estar ahí: las páginas, `config.js` y lo que Cloudflare lee de la raíz (`_headers`, `robots.txt`, `sitemap.xml`, `functions/`).
 
@@ -164,7 +217,9 @@ Archivos **agrupados por tipo** (`img/`, `icons/`, `cv/`, `lib/`). En la raíz, 
 
 ---
 
-## 4. ✨ Características
+<a id="4--características"></a>
+
+## <img src="tools/readme/icon-features.svg" width="26" height="26" align="absmiddle" alt=""> 4. Características
 
 - Switch de idioma ES / EN (landing y CV, con continuidad vía `?lang=`)
 - Tema claro / oscuro (☀️ / 🌙)
@@ -177,7 +232,9 @@ Archivos **agrupados por tipo** (`img/`, `icons/`, `cv/`, `lib/`). En la raíz, 
 
 ---
 
-## 5. 🧬 Hacé tu propia versión
+<a id="5--hacé-tu-propia-versión"></a>
+
+## <img src="tools/readme/icon-custom.svg" width="26" height="26" align="absmiddle" alt=""> 5. Hacé tu propia versión
 
 El contenido personal está **centralizado** para editar pocos lugares:
 
@@ -196,7 +253,9 @@ Las 4 cosas que **no** leen `config.js` (son estáticas, las leen crawlers/naveg
 
 ---
 
-## 6. 🔧 Configuración (config.js)
+<a id="6--configuración-configjs"></a>
+
+## <img src="tools/readme/icon-config.svg" width="26" height="26" align="absmiddle" alt=""> 6. Configuración (config.js)
 
 | Campo | Para qué |
 |---|---|
@@ -211,7 +270,9 @@ Las 4 cosas que **no** leen `config.js` (son estáticas, las leen crawlers/naveg
 
 ---
 
-## 7. 🚀 Deploy
+<a id="7--deploy"></a>
+
+## <img src="tools/readme/icon-rocket.svg" width="26" height="26" align="absmiddle" alt=""> 7. Deploy
 
 Cloudflare Pages + GitHub, CI/CD nativo: cada `git push` a `main` redespliega solo.
 
@@ -232,14 +293,18 @@ git push -u origin main
 
 ---
 
-## 8. 📊 Analytics (opcional)
+<a id="8--analytics-opcional"></a>
+
+## <img src="tools/readme/icon-analytics.svg" width="26" height="26" align="absmiddle" alt=""> 8. Analytics (opcional)
 
 - **Visitas:** Cloudflare Dashboard → tu proyecto → **Web Analytics** → activar. Cero código, sin cookies.
 - **Click-tracking por botón:** ya cableado en `index.html` (elementos `data-track`); por defecto loguea a consola. Para enviarlo a un servicio, seguí las instrucciones comentadas en el `<script>`.
 
 ---
 
-## 9. 🔎 SEO e indexación
+<a id="9--seo-e-indexación"></a>
+
+## <img src="tools/readme/icon-seo.svg" width="26" height="26" align="absmiddle" alt=""> 9. SEO e indexación
 
 El sitio es **público e indexable** — pensado para promocionarse y aparecer en buscadores.
 
@@ -252,23 +317,27 @@ El sitio es **público e indexable** — pensado para promocionarse y aparecer e
 
 ---
 
-## 10. 📌 Notas
+<a id="10--notas"></a>
 
-- El sitio es **público e indexable** (ver [🔎 SEO e indexación](#9--seo-e-indexación)). Esto no lo hace más o menos privado: el contenido siempre fue accesible con el link. Para privacidad real: Cloudflare Access (gratis hasta 50 usuarios).
+## <img src="tools/readme/icon-notes.svg" width="26" height="26" align="absmiddle" alt=""> 10. Notas
+
+- El sitio es **público e indexable** (ver [SEO e indexación](#9--seo-e-indexación)). Esto no lo hace más o menos privado: el contenido siempre fue accesible con el link. Para privacidad real: Cloudflare Access (gratis hasta 50 usuarios).
 - 100% estático: sin backend, base de datos ni secretos. No subir credenciales al repo.
 
 ---
 
-## 11. 🤖 Guía para una IA
+<a id="11--guía-para-una-ia"></a>
+
+## <img src="tools/readme/icon-ai.svg" width="26" height="26" align="absmiddle" alt=""> 11. Guía para una IA
 
 Convenciones y flujo del proyecto, para que una IA retome ediciones sin contexto previo.
 
-### 🌿 Rama de trabajo
+### Rama de trabajo
 
 - **`main`** → producción (`tu-dominio.com`); cada push redeploya en ~1 min. Editar y pushear directo a `main` es el flujo normal para un portfolio de una persona.
 - **Opcional — preview antes de publicar:** pusheá a cualquier rama y Cloudflare sirve un preview por rama en `<rama>.<tu-proyecto>.pages.dev`. Útil para cambios riesgosos — los ves antes de que salgan en tu sitio público; mergeás a `main` cuando estás conforme.
 
-### 🌈 Colores
+### Colores
 
 Todos en variables CSS dentro de cada HTML (no hay `.css` externo).
 
@@ -280,7 +349,7 @@ Todos en variables CSS dentro de cada HTML (no hay `.css` externo).
 
 Para cambiar el acento: `:root { --blue:... }` en `index.html` y `:root { --accent:... }` en `CV-interactivo.html`.
 
-### 🌓 Tema e idioma (detección + persistencia)
+### Tema e idioma (detección + persistencia)
 
 Regla: **la elección del usuario gana; si no eligió, se usa el dispositivo; solo se persiste al elegir a mano.**
 
@@ -288,7 +357,7 @@ Regla: **la elección del usuario gana; si no eligió, se usa el dispositivo; so
 - **Idioma** (`data-lang`, textos `data-es`/`data-en`): prioridad en el CV `?lang=` → `localStorage.lang` → dispositivo → default; en el landing sin `?lang=`. Español solo si el dispositivo prefiere español; inglés para el resto. `setLang(lang, persist)` solo guarda si `persist !== false` (en la carga se llama con `false`).
 - **Migración `prefv`:** una versión vieja persistía `theme`/`lang` en cada carga. Al inicio del `<script>` hay una migración de una vez: si `localStorage.prefv !== '2'`, borra `theme`/`lang` legacy y setea `prefv='2'`. Si cambiás los defaults, **subí el número de versión**. Claves: `theme`, `lang`, `prefv`.
 
-### 🪪 Identidad centralizada (`config.js`)
+### Identidad centralizada (`config.js`)
 
 Toda la identidad vive en `config.js` (`window.SITE = {…}`). Ambas páginas la cargan con `<script src>` **antes** de su script principal:
 
@@ -297,17 +366,17 @@ Toda la identidad vive en `config.js` (`window.SITE = {…}`). Ambas páginas la
 
 **Regla:** datos personales nuevos → `config.js`, nunca hardcodeados. Lo único estático (lo leen crawlers/navegador): `<title>`, `<link rel="canonical">`, metas `og:*`/`twitter:*` y los favicon — marcados con un comentario `TEMPLATE:` en cada `<head>`.
 
-### 🌐 i18n
+### i18n
 
 - **`index.html`:** cada elemento traducible lleva `data-es`/`data-en`; `setLang(lang, persist)` recorre el DOM, ajusta el botón ES/EN, el link al CV (`?lang=`) y el modal.
 - **`CV-interactivo.html`:** todo el contenido está en el objeto `DATA` (claves `es`/`en`); `render()` genera el HTML según `lang`. Para editar el CV, tocar `DATA` directamente.
 - **Mini-chat:** preguntas/respuestas en el objeto `CHAT` (`es`/`en`, array `chips` con `{q, a}`). Es conversacional, no un volcado del CV.
 
-### 💅 CSS
+### CSS
 
 Inline en `<style>` del `<head>`, por secciones comentadas: (1) variables, (2) reset/base, (3) componentes, (4) responsive, (5) animaciones, (6) print. No crear `.css` externos — el proyecto es monolítico a propósito.
 
-### 📄 PDFs descargables (`cv/cv-es.pdf` / `cv/cv-en.pdf`)
+### PDFs descargables (`cv/cv-es.pdf` / `cv/cv-en.pdf`)
 
 Se generan con Puppeteer (Node + Chromium headless) desde `CV-interactivo.html`. El script está en `/tmp/gen_pdf.js` (no versionado):
 
@@ -318,7 +387,7 @@ node /tmp/gen_pdf.js        # genera ambos PDFs
 
 Inyecta `?lang=es|en` y genera A4 sin márgenes; el CSS `@media print` ya encaja todo en una página. Si cambia el CV, regenerar y commitear los PDFs.
 
-### ⚡ Performance y assets (no romper — el smoke test lo verifica)
+### Performance y assets (no romper — el smoke test lo verifica)
 
 - **Foto externa, NO base64 inline.** `img/photo.jpg` la usan landing y CV; embeberla en base64 infla el HTML. El `<img>` del hero lleva `width`/`height` y `.hero img` **debe** tener `height:auto` (si no, se estira).
 - **QR:** `lib/qrcode.min.js` local, sin CDN.
@@ -328,21 +397,21 @@ Inyecta `?lang=es|en` y genera A4 sin márgenes; el CSS `@media print` ya encaja
 - **Favicon:** archivos reales en `icons/` vía `gen_icons.py`. Títulos `AD | Portfolio` / `AD | Curriculum`: estáticos en el `<head>`.
 - **Mobile:** `body` usa `min-height:100dvh` (no `100vh`).
 
-### 🔎 SEO (robots, sitemap, canonical)
+### SEO (robots, sitemap, canonical)
 
 Indexable. Tres lugares deben quedar consistentes (el smoke test los verifica): `robots.txt` (`Allow: /` + `Disallow: /cv/` + `Sitemap:`), `sitemap.xml` (sumar páginas nuevas) y `<link rel="canonical">` en cada HTML. Si cambia el dominio/páginas, actualizar todas las URLs absolutas.
 
-### 🚫 Editar con criterio
+### Editar con criterio
 
-- `robots.txt` / `sitemap.xml`: SEO (ver [🔎 SEO e indexación](#9--seo-e-indexación)). `Allow: /` habilita indexación; `Disallow: /cv/` mantiene los PDFs fuera de resultados.
+- `robots.txt` / `sitemap.xml`: SEO (ver [SEO e indexación](#9--seo-e-indexación)). `Allow: /` habilita indexación; `Disallow: /cv/` mantiene los PDFs fuera de resultados.
 - `_headers`: seguridad — no cambiar sin requisito específico.
 - `functions/_middleware.js`: 404 para `README.md`, `CLAUDE.md`, `.gitignore`, `/test/`, `/.claude/`, `/tools/`. Si agregás tooling, sumalo a `BLOCKED` (y su check en `test/checks.mjs`). **Excepciones** (no se bloquean): `config.js`, `robots.txt`, `sitemap.xml`.
 
-### ✍️ Commits
+### Commits
 
 `feat:` · `fix:` · `update:` · `style:` + descripción corta.
 
-### ✅ Smoke tests
+### Smoke tests
 
 Suite sin dependencias (Node) que atrapa regresiones (foto en base64, hero estirado, refs a archivos borrados, detección de tema/idioma rota, JS inline inválido, assets inexistentes, mail hardcodeado, config de SEO):
 
@@ -352,7 +421,7 @@ node test/checks.mjs   # exit ≠ 0 si algo falla
 
 Corre sola al iniciar sesión vía hook (`.claude/hooks/session-start.sh`). Al agregar un check, sumalo a `test/checks.mjs`.
 
-### ☑️ Checklist antes de pushear a main
+### Checklist antes de pushear a main
 
 1. `node test/checks.mjs` pasa.
 2. Modo oscuro **y** claro.
@@ -362,55 +431,114 @@ Corre sola al iniciar sesión vía hook (`.claude/hooks/session-start.sh`). Al a
 
 ---
 
-## 12. 📄 Licencia
+<a id="12--licencia"></a>
+
+## <img src="tools/readme/icon-license.svg" width="26" height="26" align="absmiddle" alt=""> 12. Licencia
 
 Bajo licencia **MIT** — ver el archivo [LICENSE](LICENSE).
 
----
+<br>
 
-# English
+<a id="english"></a>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="tools/readme/lang-en-dark.svg">
+    <img src="tools/readme/lang-en-light.svg" alt="English" width="100%">
+  </picture>
+</p>
+
+## <img src="tools/readme/icon-rocket.svg" width="26" height="26" align="absmiddle" alt=""> Get your portfolio in 5 steps
+
+<table>
+<tr>
+<td width="70" align="center"><img src="tools/readme/step-1.svg" width="40" height="40" alt="1"></td>
+<td>
+
+**Copy this repo to your GitHub.** Click **Use this template** (or fork) on this repository to create your own copy under your account.
+
+</td>
+</tr>
+<tr>
+<td width="70" align="center"><img src="tools/readme/step-2.svg" width="40" height="40" alt="2"></td>
+<td>
+
+**Deploy it on Cloudflare Pages.** Create a Cloudflare Pages project and connect the repo you just created (Framework preset `None`, empty build command, output `/`). In ~1 min your site is live at `your-project.pages.dev` with this template already running. *(Optional: add your own domain — see [Deployment](#7--deployment).)*
+
+</td>
+</tr>
+<tr>
+<td width="70" align="center"><img src="tools/readme/step-3.svg" width="40" height="40" alt="3"></td>
+<td>
+
+**Connect the repo to Claude Code.** Point a [Claude Code](https://claude.com/claude-code) session — or any AI that can edit your GitHub repo directly — at your new repository.
+
+</td>
+</tr>
+<tr>
+<td width="70" align="center"><img src="tools/readme/step-4.svg" width="40" height="40" alt="4"></td>
+<td>
+
+**Gather your info.** The easy way: from your LinkedIn profile, **Save to PDF** (`More → Save to PDF`) and download that plain PDF.
+
+</td>
+</tr>
+<tr>
+<td width="70" align="center"><img src="tools/readme/step-5.svg" width="40" height="40" alt="5"></td>
+<td>
+
+**Let the AI adapt the template.** Attach that PDF and give Claude Code this prompt:
+
+</td>
+</tr>
+</table>
+
+```text
+Adapt this link-in-bio + interactive CV template to me using the attached LinkedIn PDF.
+Update `config.js` with my identity (name, initials, role, anchor, email, links).
+Rewrite the `DATA` object in `CV-interactivo.html` with my real summary, experience,
+skills, education, languages and certifications — in both Spanish and English.
+Update the mini-chat greeting and Q&A.
+Keep the structure, design and tests intact.
+When you're done, run `node test/checks.mjs` and push.
+```
+
+Then replace the photo (`img/photo.jpg`) and the CV PDFs as described in [Make it your own](#5--make-it-your-own).
+
+---
 
 Link-in-bio + interactive CV template — **static HTML, no build, no backend**, served from the **Cloudflare Pages** edge. Make it yours by editing, above all, a single config file (`config.js`).
 
-## 🚀 Get your portfolio in 5 steps
+<p align="center">
+  <strong>Contents</strong><br>
+  <a href="#1--architecture">Architecture</a> ·
+  <a href="#2--design">Design</a> ·
+  <a href="#3--repository-structure">Repository structure</a> ·
+  <a href="#4--features">Features</a> ·
+  <a href="#5--make-it-your-own">Make it your own</a> ·
+  <a href="#6--configuration-configjs">Configuration (config.js)</a> ·
+  <a href="#7--deployment">Deployment</a> ·
+  <a href="#8--analytics-optional">Analytics (optional)</a> ·
+  <a href="#9--seo-and-indexing">SEO and indexing</a> ·
+  <a href="#10--notes">Notes</a> ·
+  <a href="#11--ai-editing-guide">AI editing guide</a> ·
+  <a href="#12--license">License</a>
+</p>
 
-1. **Copy this repo to your GitHub.** Click **Use this template** (or fork) on this repository to create your own copy under your account.
-2. **Deploy it on Cloudflare Pages.** Create a Cloudflare Pages project and connect the repo you just created (Framework preset `None`, empty build command, output `/`). In ~1 min your site is live at `your-project.pages.dev` with this template already running. *(Optional: add your own domain — see [Deployment](#7--deployment).)*
-3. **Connect the repo to Claude Code.** Point a [Claude Code](https://claude.com/claude-code) session — or any AI that can edit your GitHub repo directly — at your new repository.
-4. **Gather your info.** The easy way: from your LinkedIn profile, **Save to PDF** (`More → Save to PDF`) and download that plain PDF.
-5. **Let the AI adapt the template.** Attach that PDF and give Claude Code this prompt:
+---
 
-   > Adapt this link-in-bio + interactive CV template to me using the attached LinkedIn PDF. Update `config.js` with my identity (name, initials, role, anchor, email, links). Rewrite the `DATA` object in `CV-interactivo.html` with my real summary, experience, skills, education, languages and certifications — in both Spanish and English. Update the mini-chat greeting and Q&A. Keep the structure, design and tests intact. When you're done, run `node test/checks.mjs` and push.
+<a id="1--architecture"></a>
 
-   Then replace the photo (`img/photo.jpg`) and the CV PDFs as described in [Make it your own](#5--make-it-your-own).
-
-**Contents**
-
-1. [🧱 Architecture](#1--architecture)
-2. [🎨 Design](#2--design)
-3. [📁 Repository structure](#3--repository-structure)
-4. [✨ Features](#4--features)
-5. [🧬 Make it your own](#5--make-it-your-own)
-6. [🔧 Configuration (config.js)](#6--configuration-configjs)
-7. [🚀 Deployment](#7--deployment)
-8. [📊 Analytics (optional)](#8--analytics-optional)
-9. [🔎 SEO and indexing](#9--seo-and-indexing)
-10. [📌 Notes](#10--notes)
-11. [🤖 AI editing guide](#11--ai-editing-guide)
-12. [📄 License](#12--license)
-
-## 1. 🧱 Architecture
+## <img src="tools/readme/icon-architecture.svg" width="26" height="26" align="absmiddle" alt=""> 1. Architecture
 
 **100% static**: no application server, database, or build. Just `.html` / `.pdf` files Cloudflare serves from its global CDN (edge), with minimal latency and nothing to keep "running".
 
-```
-   You edit                  GitHub                    Cloudflare Pages              Visitor
-  ┌──────────┐   git push   ┌──────────┐  webhook    ┌────────────────────┐  HTTPS  ┌──────────┐
-  │   code   │ ───────────► │   main   │ ──────────► │  build (none) +     │ ──────► │ browser  │
-  │  (local) │              │  (repo)  │             │  deploy to edge/CDN │         │          │
-  └──────────┘              └──────────┘             └────────────────────┘         └──────────┘
-                                                          your-domain.com
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="tools/readme/flow-en-dark.svg">
+    <img src="tools/readme/flow-en-light.svg" alt="You edit → git push → GitHub (main) → webhook → Cloudflare Pages (no build) → HTTPS → visitor" width="100%">
+  </picture>
+</p>
 
 **Deploy flow:** `git push` to `main` → a Cloudflare Pages webhook triggers the deploy (native CI/CD, **no GitHub Actions**) → since there's no build (`Build command` empty, output `/`), it publishes the files as-is → live in **~1 min**. Every commit to `main` = one deploy.
 
@@ -442,11 +570,13 @@ Link-in-bio + interactive CV template — **static HTML, no build, no backend**,
 
 **Security (via `_headers`):** `X-Frame-Options: SAMEORIGIN` (anti-clickjacking) · `X-Content-Type-Options: nosniff` · `Referrer-Policy: no-referrer` · `Permissions-Policy` (blocks camera/microphone/geolocation).
 
-> The site is **public and indexable** (see [🔎 SEO and indexing](#9--seo-and-indexing)). Being indexable doesn't change the security posture: the content was always public; now it also shows up in search engines.
+> The site is **public and indexable** (see [SEO and indexing](#9--seo-and-indexing)). Being indexable doesn't change the security posture: the content was always public; now it also shows up in search engines.
 
 ---
 
-## 2. 🎨 Design
+<a id="2--design"></a>
+
+## <img src="tools/readme/icon-design.svg" width="26" height="26" align="absmiddle" alt=""> 2. Design
 
 Custom design, no CSS framework — the entire visual system is inline in each HTML file.
 
@@ -460,7 +590,9 @@ Custom design, no CSS framework — the entire visual system is inline in each H
 
 ---
 
-## 3. 📁 Repository structure
+<a id="3--repository-structure"></a>
+
+## <img src="tools/readme/icon-structure.svg" width="26" height="26" align="absmiddle" alt=""> 3. Repository structure
 
 Files **grouped by type** (`img/`, `icons/`, `cv/`, `lib/`). Only what **must** be at the root stays there: the pages, `config.js`, and what Cloudflare reads from the root (`_headers`, `robots.txt`, `sitemap.xml`, `functions/`).
 
@@ -487,7 +619,9 @@ Files **grouped by type** (`img/`, `icons/`, `cv/`, `lib/`). Only what **must** 
 
 ---
 
-## 4. ✨ Features
+<a id="4--features"></a>
+
+## <img src="tools/readme/icon-features.svg" width="26" height="26" align="absmiddle" alt=""> 4. Features
 
 - ES / EN language switch (landing and CV, with continuity via `?lang=`)
 - Light / dark theme (☀️ / 🌙)
@@ -500,7 +634,9 @@ Files **grouped by type** (`img/`, `icons/`, `cv/`, `lib/`). Only what **must** 
 
 ---
 
-## 5. 🧬 Make it your own
+<a id="5--make-it-your-own"></a>
+
+## <img src="tools/readme/icon-custom.svg" width="26" height="26" align="absmiddle" alt=""> 5. Make it your own
 
 The personal content is **centralized** so you edit just a few places:
 
@@ -519,7 +655,9 @@ The 4 things that **cannot** read `config.js` (static, read by crawlers/browser)
 
 ---
 
-## 6. 🔧 Configuration (config.js)
+<a id="6--configuration-configjs"></a>
+
+## <img src="tools/readme/icon-config.svg" width="26" height="26" align="absmiddle" alt=""> 6. Configuration (config.js)
 
 | Field | What for |
 |---|---|
@@ -534,7 +672,9 @@ The 4 things that **cannot** read `config.js` (static, read by crawlers/browser)
 
 ---
 
-## 7. 🚀 Deployment
+<a id="7--deployment"></a>
+
+## <img src="tools/readme/icon-rocket.svg" width="26" height="26" align="absmiddle" alt=""> 7. Deployment
 
 Cloudflare Pages + GitHub, native CI/CD: every `git push` to `main` redeploys on its own.
 
@@ -555,14 +695,18 @@ git push -u origin main
 
 ---
 
-## 8. 📊 Analytics (optional)
+<a id="8--analytics-optional"></a>
+
+## <img src="tools/readme/icon-analytics.svg" width="26" height="26" align="absmiddle" alt=""> 8. Analytics (optional)
 
 - **Visits:** Cloudflare Dashboard → your project → **Web Analytics** → enable. Zero code, no cookies.
 - **Per-button click tracking:** already wired in `index.html` (`data-track` elements); logs to console by default. To send it to a service, follow the commented instructions in the `<script>`.
 
 ---
 
-## 9. 🔎 SEO and indexing
+<a id="9--seo-and-indexing"></a>
+
+## <img src="tools/readme/icon-seo.svg" width="26" height="26" align="absmiddle" alt=""> 9. SEO and indexing
 
 The site is **public and indexable** — meant to be promoted and show up in search engines.
 
@@ -575,23 +719,27 @@ The site is **public and indexable** — meant to be promoted and show up in sea
 
 ---
 
-## 10. 📌 Notes
+<a id="10--notes"></a>
 
-- The site is **public and indexable** (see [🔎 SEO and indexing](#9--seo-and-indexing)). This doesn't make it more or less private: the content was always accessible with the link. For real privacy: Cloudflare Access (free up to 50 users).
+## <img src="tools/readme/icon-notes.svg" width="26" height="26" align="absmiddle" alt=""> 10. Notes
+
+- The site is **public and indexable** (see [SEO and indexing](#9--seo-and-indexing)). This doesn't make it more or less private: the content was always accessible with the link. For real privacy: Cloudflare Access (free up to 50 users).
 - 100% static: no backend, database, or secrets. Don't commit credentials to the repo.
 
 ---
 
-## 11. 🤖 AI editing guide
+<a id="11--ai-editing-guide"></a>
+
+## <img src="tools/readme/icon-ai.svg" width="26" height="26" align="absmiddle" alt=""> 11. AI editing guide
 
 Project conventions and workflow, so an AI can pick up edits with no prior context.
 
-### 🌿 Working branch
+### Working branch
 
 - **`main`** → production (`your-domain.com`); every push redeploys in ~1 min. Editing and pushing straight to `main` is the normal flow for a solo portfolio.
 - **Optional — preview before going live:** push to any branch and Cloudflare serves a per-branch preview at `<branch>.<your-project>.pages.dev`. Handy for risky changes — you see them before they hit your public site; merge to `main` when you're happy.
 
-### 🌈 Colors
+### Colors
 
 All in CSS variables inside each HTML file (no external `.css`).
 
@@ -603,7 +751,7 @@ All in CSS variables inside each HTML file (no external `.css`).
 
 To change the accent: `:root { --blue:... }` in `index.html` and `:root { --accent:... }` in `CV-interactivo.html`.
 
-### 🌓 Theme and language (detection + persistence)
+### Theme and language (detection + persistence)
 
 Rule: **the user's choice wins; if they didn't choose, the device is used; it only persists on a manual choice.**
 
@@ -611,7 +759,7 @@ Rule: **the user's choice wins; if they didn't choose, the device is used; it on
 - **Language** (`data-lang`, `data-es`/`data-en` texts): priority in the CV `?lang=` → `localStorage.lang` → device → default; in the landing without `?lang=`. Spanish only if the device prefers Spanish; English for the rest. `setLang(lang, persist)` saves only if `persist !== false` (on load it's called with `false`).
 - **`prefv` migration:** an old version persisted `theme`/`lang` on every load. At the start of the `<script>` there's a one-time migration: if `localStorage.prefv !== '2'`, it clears legacy `theme`/`lang` and sets `prefv='2'`. If you change the defaults, **bump the version number**. Keys: `theme`, `lang`, `prefv`.
 
-### 🪪 Centralized identity (`config.js`)
+### Centralized identity (`config.js`)
 
 All identity lives in `config.js` (`window.SITE = {…}`). Both pages load it with `<script src>` **before** their main script:
 
@@ -620,17 +768,17 @@ All identity lives in `config.js` (`window.SITE = {…}`). Both pages load it wi
 
 **Rule:** new personal data → `config.js`, never hardcoded. The only static bits (read by crawlers/browser): `<title>`, `<link rel="canonical">`, `og:*`/`twitter:*` metas, and the favicons — marked with a `TEMPLATE:` comment in each `<head>`.
 
-### 🌐 i18n
+### i18n
 
 - **`index.html`:** every translatable element carries `data-es`/`data-en`; `setLang(lang, persist)` walks the DOM, adjusts the ES/EN button, the CV link (`?lang=`), and the modal.
 - **`CV-interactivo.html`:** all content is in the `DATA` object (keys `es`/`en`); `render()` generates the HTML by `lang`. To edit the CV, touch `DATA` directly.
 - **Mini-chat:** questions/answers in the `CHAT` object (`es`/`en`, `chips` array of `{q, a}`). It's conversational, not a dump of the CV.
 
-### 💅 CSS
+### CSS
 
 Inline in the `<head>`'s `<style>`, in commented sections: (1) variables, (2) reset/base, (3) components, (4) responsive, (5) animations, (6) print. Don't create external `.css` — the project is monolithic on purpose.
 
-### 📄 Downloadable PDFs (`cv/cv-es.pdf` / `cv/cv-en.pdf`)
+### Downloadable PDFs (`cv/cv-es.pdf` / `cv/cv-en.pdf`)
 
 Generated with Puppeteer (Node + headless Chromium) from `CV-interactivo.html`. The script lives at `/tmp/gen_pdf.js` (not versioned):
 
@@ -641,7 +789,7 @@ node /tmp/gen_pdf.js        # generates both PDFs
 
 It injects `?lang=es|en` and generates A4 with no margins; the `@media print` CSS already fits everything on one page. If the CV changes, regenerate and commit the PDFs.
 
-### ⚡ Performance and assets (don't break — the smoke test checks this)
+### Performance and assets (don't break — the smoke test checks this)
 
 - **External photo, NOT inline base64.** `img/photo.jpg` is used by landing and CV; embedding it as base64 bloats the HTML. The hero `<img>` carries `width`/`height` and `.hero img` **must** have `height:auto` (otherwise it stretches).
 - **QR:** `lib/qrcode.min.js` local, no CDN.
@@ -651,21 +799,21 @@ It injects `?lang=es|en` and generates A4 with no margins; the `@media print` CS
 - **Favicon:** real files in `icons/` via `gen_icons.py`. Titles `AD | Portfolio` / `AD | Curriculum`: static in the `<head>`.
 - **Mobile:** `body` uses `min-height:100dvh` (not `100vh`).
 
-### 🔎 SEO (robots, sitemap, canonical)
+### SEO (robots, sitemap, canonical)
 
 Indexable. Three places must stay consistent (the smoke test checks them): `robots.txt` (`Allow: /` + `Disallow: /cv/` + `Sitemap:`), `sitemap.xml` (add new pages) and `<link rel="canonical">` in each HTML. If the domain/pages change, update all absolute URLs.
 
-### 🚫 Edit with care
+### Edit with care
 
-- `robots.txt` / `sitemap.xml`: SEO (see [🔎 SEO and indexing](#9--seo-and-indexing)). `Allow: /` enables indexing; `Disallow: /cv/` keeps the PDFs out of results.
+- `robots.txt` / `sitemap.xml`: SEO (see [SEO and indexing](#9--seo-and-indexing)). `Allow: /` enables indexing; `Disallow: /cv/` keeps the PDFs out of results.
 - `_headers`: security — don't change without a specific requirement.
 - `functions/_middleware.js`: 404 for `README.md`, `CLAUDE.md`, `.gitignore`, `/test/`, `/.claude/`, `/tools/`. If you add tooling, add it to `BLOCKED` (and its check in `test/checks.mjs`). **Exceptions** (not blocked): `config.js`, `robots.txt`, `sitemap.xml`.
 
-### ✍️ Commits
+### Commits
 
 `feat:` · `fix:` · `update:` · `style:` + short description.
 
-### ✅ Smoke tests
+### Smoke tests
 
 Dependency-free suite (Node) that catches regressions (base64 photo, stretched hero, refs to deleted files, broken theme/language detection, invalid inline JS, missing assets, hardcoded email, SEO config):
 
@@ -675,7 +823,7 @@ node test/checks.mjs   # exit ≠ 0 if something fails
 
 It runs on its own at session start via the hook (`.claude/hooks/session-start.sh`). When adding a check, add it to `test/checks.mjs`.
 
-### ☑️ Checklist before pushing to main
+### Checklist before pushing to main
 
 1. `node test/checks.mjs` passes.
 2. Dark **and** light mode.
@@ -685,6 +833,8 @@ It runs on its own at session start via the hook (`.claude/hooks/session-start.s
 
 ---
 
-## 12. 📄 License
+<a id="12--license"></a>
+
+## <img src="tools/readme/icon-license.svg" width="26" height="26" align="absmiddle" alt=""> 12. License
 
 Under the **MIT** license — see the [LICENSE](LICENSE) file.
