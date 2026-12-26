@@ -41,4 +41,4 @@ Cross-cutting behavior:
 
 ## Repo layout & docs
 
-The README is bilingual: **`# Español` first, then `# English`**, mirrored section-by-section. The title is `# 💼 Portfolio Kit`. Keep both language sections in sync when editing docs. Commit style: `feat:` · `fix:` · `update:` · `style:` + short description.
+The README is bilingual: **`# Español` first, then `# English`**, mirrored section-by-section. Above them sits a shared, centered header (banner, badges, screenshot) whose images live in `tools/readme/` with light/dark variants. Keep both language sections in sync when editing docs. Commit style: `feat:` · `fix:` · `update:` · `style:` + short description.

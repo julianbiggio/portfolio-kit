@@ -1,8 +1,47 @@
-# 💼 Portfolio Kit
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="tools/readme/banner-dark.svg">
+    <img src="tools/readme/banner-light.svg" alt="Portfolio Kit" width="100%">
+  </picture>
+</p>
 
-🌐 **Idioma / Language:** [Español](#español) · [English](#english)
+<p align="center">
+  <strong>Tu link-in-bio y tu CV interactivo en un solo template: HTML estático, sin build y sin backend.</strong><br>
+  Your link-in-bio and interactive CV in a single template: static HTML, no build, no backend.
+</p>
 
-🔗 **Demo en vivo / Live demo:** https://portfolio.biggio.com.ar
+<p align="center">
+  <img src="tools/readme/badge-html.svg" alt="web: HTML">
+  <img src="tools/readme/badge-css.svg" alt="web: CSS">
+  <img src="tools/readme/badge-js.svg" alt="web: JavaScript">
+  <img src="tools/readme/badge-cloudflare.svg" alt="hosting: Cloudflare Pages">
+  <img src="tools/readme/badge-qr.svg" alt="QR: qrcodejs">
+</p>
+
+<p align="center">
+  <img src="tools/readme/badge-i18n.svg" alt="i18n: ES · EN">
+  <img src="tools/readme/badge-tests.svg" alt="tests: Node.js">
+  <img src="tools/readme/badge-python.svg" alt="tools: Python">
+  <img src="tools/readme/badge-pillow.svg" alt="tools: Pillow">
+  <img src="tools/readme/badge-build.svg" alt="build: none">
+  <img src="tools/readme/badge-license.svg" alt="license: MIT">
+</p>
+
+<p align="center">
+  🌐 <strong>Idioma / Language:</strong> <a href="#español">Español</a> · <a href="#english">English</a><br>
+  🔗 <strong>Demo en vivo / Live demo:</strong> <a href="https://portfolio.biggio.com.ar">portfolio.biggio.com.ar</a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="tools/readme/preview-dark.webp">
+    <img src="tools/readme/preview-light.webp" alt="Landing y CV interactivo / Landing and interactive CV" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <sub>Landing y CV interactivo, con datos de ejemplo. / Landing and interactive CV, with sample data.</sub>
+</p>
 
 ---
 
